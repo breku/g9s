@@ -123,7 +123,12 @@ func New(cfg *config.Config) *App {
 			}
 		}
 		// Forward to the active view's KeyHandler if it implements one.
-		if a.activeView != nil {
+		// Skipped while an overlay is mounted: overlays own input dispatch
+		// for their own primitives via tview's focus chain, and forwarding
+		// here would re-trigger the underlying view's bindings (e.g. Enter
+		// on a BucketsView row) while the user is interacting with the
+		// overlay on top of it.
+		if a.topOverlay() == nil && a.activeView != nil {
 			if kh, ok := a.activeView.(KeyHandler); ok {
 				if kh.HandleKey(event) {
 					return nil

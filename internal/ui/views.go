@@ -98,6 +98,8 @@ func newResourceView(a *App, resource, project string) ResourceView {
 		return NewMIGsView(a, project)
 	case "secrets":
 		return NewSecretsView(a, project)
+	case "buckets":
+		return NewBucketsView(a, project)
 	default:
 		return nil
 	}

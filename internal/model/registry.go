@@ -5,6 +5,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/brekol/g9s/internal/dao/buckets"
 	"github.com/brekol/g9s/internal/dao/buildhistory"
 	"github.com/brekol/g9s/internal/dao/cloudbuild"
 	"github.com/brekol/g9s/internal/dao/cloudrun"
@@ -25,6 +26,7 @@ var Registry = map[string]ResourceMeta{
 	"vms":          {DAO: new(vms.VMs), RefreshRate: 30 * time.Second},
 	"migs":         {DAO: new(migs.MIGs), RefreshRate: 30 * time.Second},
 	"secrets":      {DAO: new(secrets.Secrets), RefreshRate: 60 * time.Second},
+	"buckets":      {DAO: new(buckets.Buckets), RefreshRate: 60 * time.Second},
 }
 
 // Aliases maps shorthand command names to canonical registry keys.
@@ -36,6 +38,8 @@ var Aliases = map[string]string{
 	"vms":          "vms",
 	"migs":         "migs",
 	"secrets":      "secrets",
+	"buckets":      "buckets",
+	"gcs":          "buckets",
 	"q":            "_quit",
 	"quit":         "_quit",
 }

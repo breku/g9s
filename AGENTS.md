@@ -35,6 +35,10 @@ internal/
     migs/            Managed Instance Groups, zonal+regional (+ YAMLDescriber, ListErrors)
     miginstances/    Members of a single MIG; parameterised drill-down (NOT in registry)
     secrets/         Secret Manager (+ AccessLatestSecret)
+    buckets/         GCS buckets (+ YAMLDescriber)
+    gcsobjects/      Objects within one bucket, scoped to a prefix/folder
+                     (parameterised drill-down; NOT in registry).
+                     Suffix field enables server-side prefix narrowing.
     logs/            Cloud Logging helpers (used by overlays, not in registry)
   model/             observer-pattern polling layer
     types.go         TableListener, ResourceMeta, DefaultPageSize=50
@@ -48,10 +52,13 @@ internal/
     table.go         ResourceTable: reusable component every view embeds;
                      NewResourceViewWithMeta for parameterised DAOs
     actions.go       generic y/c/PgDn handler + genericHints
-    cloudrun.go vms.go cloudbuild.go buildhistory.go secrets.go migs.go   per-resource views
+    cloudrun.go vms.go cloudbuild.go buildhistory.go secrets.go migs.go buckets.go   per-resource views
     tableoverlay.go  TableOverlay: drill-down overlay wrapping a ResourceTable
     describeview.go logview.go confirmoverlay.go runoverlay.go    overlays
     loghelpers.go    openInstanceLogs (shared by VMsView and miginstances drill-down)
+    gcsobjects.go    pushObjectsOverlay: drill-down GCS object/folder overlay
+                     (recursive). objectsOverlay wraps TableOverlay and
+                     repurposes '/' for server-side prefix narrowing.
     cmdbar.go header.go statusbar.go welcome.go colortheme.go yamlcolor.go
 bin/                 local build output (g9s); bin/gcptui is a stale leftover
 dist/                GoReleaser output (do not hand-edit)
