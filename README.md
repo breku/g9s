@@ -5,8 +5,8 @@ A terminal UI for Google Cloud Platform resources.
 ![g9s demo](docs/g9s.gif)
 
 Browse and manage Cloud Run services, Cloud Build triggers, build history,
-Compute Engine VMs, and Secret Manager secrets — all without leaving the
-terminal.
+Compute Engine VMs, Secret Manager secrets, and Cloud Storage buckets — all
+without leaving the terminal.
 
 ## Features
 
@@ -19,6 +19,8 @@ terminal.
 - **Managed Instance Groups** — list zonal and regional MIGs, view their YAML,
   drill into managed instances and stream their logs.
 - **Secret Manager** — list secrets, view the latest version, copy values.
+- **Cloud Storage** — list buckets, drill into objects and folders, describe
+  object metadata as YAML.
 - Generic `y` (YAML describe) and `c` (copy ID) bindings on every resource.
 - Live filtering with `/`, command palette with `:`.
 - Pagination via `PgDn`; periodic refresh that preserves your scroll position.
@@ -73,7 +75,7 @@ Inside g9s:
 | Key       | Action                                |
 |-----------|---------------------------------------|
 | `:`       | Open command palette                  |
-| `:cloudrun`, `:vms`, `:migs`, `:secrets`, `:triggers`, `:buildhistory` | Open a resource view |
+| `:cloudrun`, `:vms`, `:migs`, `:secrets`, `:triggers`, `:buildhistory`, `:buckets` | Open a resource view |
 | `/`       | Filter rows in the active view        |
 | `y`       | Show YAML for the selected row        |
 | `c`       | Copy the row's ID to the clipboard    |
@@ -85,6 +87,9 @@ Resource-specific bindings (e.g. `e` to edit a Cloud Run service, `l` for logs,
 build, `v` to reveal a secret, `i` to drill into a MIG's managed instances,
 `e` to view MIG errors) are listed in the header hint bar. Inside the MIG
 instance overlay, `l` opens streaming Cloud Logging for the selected instance.
+Inside a bucket, Enter drills into the selected folder or shows an object's
+YAML metadata, and `/` enters server-side prefix-narrow mode (the typed
+suffix is appended to the current folder prefix; Esc clears it).
 
 ## Configuration
 
