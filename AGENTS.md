@@ -29,6 +29,8 @@ internal/
     types.go         Accessor, Row, TableData, RowType, YAMLDescriber
     util.go          FormatTime, LastSegment, JSONToYAML, ObjectToYAML, YAMLToJSON
     cloudrun/        Cloud Run v2 services (+ YAMLDescriber, UpdateServiceFromYAML)
+    runjobs/         Cloud Run jobs + per-job executions (executions are a
+                     parameterised drill-down, NOT in registry)
     cloudbuild/      Cloud Build triggers (+ RunTrigger)
     buildhistory/    Cloud Build executions (+ CancelBuild)
     vms/             Compute Engine instances (+ Delete, YAMLDescriber, GetInstanceYAML)
@@ -52,7 +54,7 @@ internal/
     table.go         ResourceTable: reusable component every view embeds;
                      NewResourceViewWithMeta for parameterised DAOs
     actions.go       generic y/c/PgDn handler + genericHints
-    cloudrun.go vms.go cloudbuild.go buildhistory.go secrets.go migs.go buckets.go   per-resource views
+    cloudrun.go vms.go cloudbuild.go buildhistory.go secrets.go migs.go buckets.go runjobs.go   per-resource views
     tableoverlay.go  TableOverlay: drill-down overlay wrapping a ResourceTable
     describeview.go logview.go confirmoverlay.go runoverlay.go    overlays
     loghelpers.go    openInstanceLogs (shared by VMsView and miginstances drill-down)
