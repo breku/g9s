@@ -73,6 +73,9 @@ func credsOption() ([]option.ClientOption, error) {
 var (
 	cloudBuild         gcpClient[*cloudbuild.Client]
 	cloudRun           gcpClient[*run.ServicesClient]
+	cloudRunJobs       gcpClient[*run.JobsClient]
+	cloudRunExecutions gcpClient[*run.ExecutionsClient]
+	cloudRunLocations  gcpClient[*run.LocationsClient]
 	computeInstances   gcpClient[*compute.InstancesClient]
 	instanceGroupMgrs  gcpClient[*compute.InstanceGroupManagersClient]
 	regionInstanceGMgr gcpClient[*compute.RegionInstanceGroupManagersClient]
@@ -100,6 +103,43 @@ func RunServicesClient() (*run.ServicesClient, error) {
 			return nil, err
 		}
 		return run.NewServicesClient(context.Background(), opts...)
+	})
+}
+
+// RunJobsClient returns the process-wide cached Cloud Run jobs client.
+// The same client surface also covers executions via RunExecutionsClient.
+func RunJobsClient() (*run.JobsClient, error) {
+	return cloudRunJobs.get(func() (*run.JobsClient, error) {
+		opts, err := credsOption()
+		if err != nil {
+			return nil, err
+		}
+		return run.NewJobsClient(context.Background(), opts...)
+	})
+}
+
+// RunExecutionsClient returns the process-wide cached Cloud Run
+// executions client (used for per-job execution listings).
+func RunExecutionsClient() (*run.ExecutionsClient, error) {
+	return cloudRunExecutions.get(func() (*run.ExecutionsClient, error) {
+		opts, err := credsOption()
+		if err != nil {
+			return nil, err
+		}
+		return run.NewExecutionsClient(context.Background(), opts...)
+	})
+}
+
+// RunLocationsClient returns the process-wide cached Cloud Run
+// locations client (used to enumerate regions for per-region walks,
+// since ListJobs rejects the "locations/-" wildcard).
+func RunLocationsClient() (*run.LocationsClient, error) {
+	return cloudRunLocations.get(func() (*run.LocationsClient, error) {
+		opts, err := credsOption()
+		if err != nil {
+			return nil, err
+		}
+		return run.NewLocationsClient(context.Background(), opts...)
 	})
 }
 

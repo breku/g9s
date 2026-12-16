@@ -101,7 +101,7 @@ func (c *CloudRun) FetchPage(ctx context.Context, project, pageToken string, pag
 func rowFromService(svc *runpb.Service) *ServiceRow {
 	name := dao.LastSegment(svc.Name)
 	region := locationFromName(svc.Name)
-	status := conditionState(svc.TerminalCondition)
+	status := ConditionState(svc.TerminalCondition)
 	url := svc.Uri
 	deployed := dao.FormatTime(svc.UpdateTime.AsTime())
 	deployedBy := svc.LastModifier
@@ -141,8 +141,9 @@ func locationFromName(name string) string {
 	return "unknown"
 }
 
-// conditionState maps a Condition to a human-readable status string.
-func conditionState(c *runpb.Condition) string {
+// ConditionState maps a Condition to a human-readable status string.
+// Exported for reuse by the Cloud Run jobs DAO (same Condition proto).
+func ConditionState(c *runpb.Condition) string {
 	if c == nil {
 		return "Unknown"
 	}

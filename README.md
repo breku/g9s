@@ -4,14 +4,16 @@ A terminal UI for Google Cloud Platform resources.
 
 ![g9s demo](docs/g9s.gif)
 
-Browse and manage Cloud Run services, Cloud Build triggers, build history,
-Compute Engine VMs, Secret Manager secrets, and Cloud Storage buckets — all
-without leaving the terminal.
+Browse and manage Cloud Run services and jobs, Cloud Build triggers, build
+history, Compute Engine VMs, Secret Manager secrets, and Cloud Storage
+buckets — all without leaving the terminal.
 
 ## Features
 
 - **Cloud Run** — list services, view live logs, edit service YAML in `$EDITOR`
   and redeploy.
+- **Cloud Run Jobs** — list jobs, drill into their executions, and stream
+  job-wide or per-execution logs.
 - **Cloud Build** — list triggers, run a trigger on a chosen branch.
 - **Build History** — list executions, stream build logs (GCS or Cloud Logging),
   cancel in-flight builds.
@@ -75,7 +77,7 @@ Inside g9s:
 | Key       | Action                                |
 |-----------|---------------------------------------|
 | `:`       | Open command palette                  |
-| `:cloudrun`, `:vms`, `:migs`, `:secrets`, `:triggers`, `:buildhistory`, `:buckets` | Open a resource view |
+| `:cloudrun`, `:jobs`, `:vms`, `:migs`, `:secrets`, `:triggers`, `:buildhistory`, `:buckets` | Open a resource view |
 | `/`       | Filter rows in the active view        |
 | `y`       | Show YAML for the selected row        |
 | `c`       | Copy the row's ID to the clipboard    |
@@ -85,8 +87,11 @@ Inside g9s:
 Resource-specific bindings (e.g. `e` to edit a Cloud Run service, `l` for logs,
 `Ctrl-D` to delete a VM, `t` to run a Cloud Build trigger, `C` to cancel a
 build, `v` to reveal a secret, `i` to drill into a MIG's managed instances,
-`e` to view MIG errors) are listed in the header hint bar. Inside the MIG
-instance overlay, `l` opens streaming Cloud Logging for the selected instance.
+`e` to view MIG errors, `e` to drill into a Cloud Run job's executions) are
+listed in the header hint bar. Inside the MIG instance overlay, `l` opens
+streaming Cloud Logging for the selected instance. On a Cloud Run job, `l`
+streams logs across all executions; inside the executions overlay, `l`
+streams logs for just the selected execution.
 Inside a bucket, Enter drills into the selected folder or shows an object's
 YAML metadata, and `/` enters server-side prefix-narrow mode (the typed
 suffix is appended to the current folder prefix; Esc clears it).

@@ -88,6 +88,8 @@ func newResourceView(a *App, resource, project string) ResourceView {
 	switch resource {
 	case "cloudrun":
 		return NewCloudRunView(a, project)
+	case "runjobs":
+		return NewRunJobsView(a, project)
 	case "cloudbuild":
 		return NewCloudBuildView(a, project)
 	case "buildhistory":

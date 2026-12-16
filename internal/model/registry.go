@@ -10,6 +10,7 @@ import (
 	"github.com/brekol/g9s/internal/dao/cloudbuild"
 	"github.com/brekol/g9s/internal/dao/cloudrun"
 	"github.com/brekol/g9s/internal/dao/migs"
+	"github.com/brekol/g9s/internal/dao/runjobs"
 	"github.com/brekol/g9s/internal/dao/secrets"
 	"github.com/brekol/g9s/internal/dao/vms"
 )
@@ -21,6 +22,7 @@ import (
 // FetchPage API call. Page size is uniform (model.DefaultPageSize).
 var Registry = map[string]ResourceMeta{
 	"cloudrun":     {DAO: new(cloudrun.CloudRun), RefreshRate: 30 * time.Second},
+	"runjobs":      {DAO: new(runjobs.Jobs), RefreshRate: 30 * time.Second},
 	"cloudbuild":   {DAO: new(cloudbuild.CloudBuild), RefreshRate: 30 * time.Second},
 	"buildhistory": {DAO: new(buildhistory.BuildHistory), RefreshRate: 5 * time.Second},
 	"vms":          {DAO: new(vms.VMs), RefreshRate: 30 * time.Second},
@@ -33,6 +35,8 @@ var Registry = map[string]ResourceMeta{
 // Keep entries sorted for deterministic autocomplete ordering.
 var Aliases = map[string]string{
 	"cloudrun":     "cloudrun",
+	"jobs":         "runjobs",
+	"runjobs":      "runjobs",
 	"triggers":     "cloudbuild",
 	"buildhistory": "buildhistory",
 	"vms":          "vms",
